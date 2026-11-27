@@ -6,22 +6,24 @@ const api = axios.create({
   baseURL: BASE_URL,
 });
 
+const isPublicAuthUrl = (url = "") =>
+  url.includes("auth/login/") ||
+  url.includes("auth/register/") ||
+  url.includes("auth/google/") ||
+  url.includes("auth/send-otp/") ||
+  url.includes("auth/verify-otp/") ||
+  url.includes("auth/reset-password/") ||
+  url.includes("auth/token/refresh/");
+
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("access");
-    const isPublicAuthEndpoint =
-      config.url.includes("auth/login/") ||
-      config.url.includes("auth/register/") ||
-      config.url.includes("auth/token/refresh/");
-
-    if (token && !isPublicAuthEndpoint) {
+    if (token && !isPublicAuthUrl(config.url)) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 let isRefreshing = false;
@@ -47,9 +49,7 @@ api.interceptors.response.use(
       error.response &&
       error.response.status === 401 &&
       !originalRequest._retry &&
-      !originalRequest.url.includes("auth/login/") &&
-      !originalRequest.url.includes("auth/register/") &&
-      !originalRequest.url.includes("auth/token/refresh/")
+      !isPublicAuthUrl(originalRequest.url)
     ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
@@ -81,7 +81,7 @@ api.interceptors.response.use(
           processQueue(refreshErr, null);
           localStorage.removeItem("access");
           localStorage.removeItem("refresh");
-          window.location.href = "/";
+          window.location.href = "/login";
           return Promise.reject(refreshErr);
         } finally {
           isRefreshing = false;
@@ -89,7 +89,7 @@ api.interceptors.response.use(
       } else {
         localStorage.removeItem("access");
         localStorage.removeItem("refresh");
-        window.location.href = "/";
+        window.location.href = "/login";
       }
     }
     return Promise.reject(error);

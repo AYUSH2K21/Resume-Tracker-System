@@ -5,23 +5,33 @@ from dotenv import load_dotenv
 from django.conf import settings
 from groq import Groq
 
-load_dotenv("backend/.env")
+load_dotenv(settings.BASE_DIR / ".env")
+load_dotenv(settings.BASE_DIR / "backend" / ".env")
+
 
 def get_groq_model():
     return getattr(settings, "GROQ_MODEL", os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"))
 
-api_key = os.getenv("GROQ_API_KEY")
-if not api_key or api_key == "change_this_later":
-    client = None
-else:
+
+def get_groq_client():
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key or api_key in ("change_this_later", "your_groq_api_key_here"):
+        return None
     try:
-        client = Groq(api_key=api_key)
+        return Groq(api_key=api_key)
     except Exception as e:
         print(f"Failed to initialize Groq client: {e}")
-        client = None
+        return None
+
+
+def _clean_json_text(content):
+    content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.MULTILINE).strip()
+    return content
 
 
 def analyze_resume_with_ai(resume_text):
+    client = get_groq_client()
     if not client:
         return "Error: Groq API key is not configured or is invalid."
     try:
@@ -47,6 +57,7 @@ Resume:
 
 
 def match_resume_with_job(resume_text, job_description):
+    client = get_groq_client()
     if not client:
         return "Error: Groq API key is not configured or is invalid."
     try:
@@ -74,6 +85,7 @@ Job Description:
 
 
 def generate_cover_letter(resume_text, job_description):
+    client = get_groq_client()
     if not client:
         return "Error: Groq API key is not configured or is invalid."
     try:
@@ -94,6 +106,7 @@ Job Description:
 
 
 def generate_interview_questions(resume_text, job_description):
+    client = get_groq_client()
     if not client:
         return "Error: Groq API key is not configured or is invalid."
     try:
@@ -117,6 +130,7 @@ Job Description:
 
 
 def rewrite_resume_with_ai(resume_text, job_description):
+    client = get_groq_client()
     if not client:
         return "Error: Groq API key is not configured or is invalid."
     try:
@@ -144,9 +158,10 @@ Job Description:
 
 
 def run_unified_analysis(resume_text, job_description):
+    client = get_groq_client()
     if not client:
         return {"error": "Groq API key is not configured or is invalid."}
-    
+
     prompt = f"""You are an expert full-stack technical recruiter, ATS scanner, and resume optimization advisor.
 Analyze the resume text against the job description.
 
@@ -176,14 +191,17 @@ Job Description:
         response = client.chat.completions.create(
             model=get_groq_model(),
             messages=[
-                {"role": "system", "content": "You are an AI assistant that outputs strictly valid raw JSON. Return only the JSON object without markdown formatting or code blocks."},
-                {"role": "user", "content": prompt}
+                {
+                    "role": "system",
+                    "content": "You are an AI assistant that outputs strictly valid raw JSON. Return only the JSON object without markdown formatting or code blocks.",
+                },
+                {"role": "user", "content": prompt},
             ],
             temperature=0.1,
             max_tokens=2048,
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
         )
-        content = response.choices[0].message.content.strip()
+        content = _clean_json_text(response.choices[0].message.content)
         return json.loads(content)
     except Exception as e:
         print(f"Error in unified analysis: {e}")
@@ -196,5 +214,5 @@ Job Description:
             "resume_rewrite": "Error optimizing resume. Please check your API configuration.",
             "interview_questions": {"technical": [], "hr": [], "behavioral": []},
             "strengths": [],
-            "weaknesses": []
+            "weaknesses": [],
         }

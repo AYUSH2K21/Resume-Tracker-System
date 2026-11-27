@@ -1,41 +1,29 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 export default function Sidebar({ isOpen, setIsOpen }) {
   const location = useLocation();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const navigationGroups = [
     {
-      group: "Overview",
+      group: null,
       items: [
         {
-          name: "Dashboard",
+          name: "Overview",
           path: "/dashboard",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
           ),
         },
-      ],
-    },
-    {
-      group: "Resume Studio",
-      items: [
         {
           name: "My Resumes",
           path: "/resumes",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          ),
-        },
-        {
-          name: "Upload Resume",
-          path: "/upload",
-          icon: (
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
             </svg>
           ),
         },
@@ -49,30 +37,30 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           ),
         },
         {
-          name: "Resume Rewrite",
-          path: "/rewrite",
+          name: "Applications",
+          path: "/applications",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           ),
         },
       ],
     },
     {
-      group: "Intelligence & ATS",
+      group: "AI FEATURES",
       items: [
         {
-          name: "ATS Analysis",
+          name: "ATS Insights",
           path: "/ats",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
           ),
         },
         {
-          name: "Resume Review",
+          name: "AI Resume Review",
           path: "/analysis",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -85,7 +73,17 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           path: "/match",
           icon: (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          ),
+        },
+        {
+          name: "Resume Rewrite",
+          path: "/rewrite",
+          badge: "AI",
+          icon: (
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           ),
         },
@@ -98,29 +96,11 @@ export default function Sidebar({ isOpen, setIsOpen }) {
             </svg>
           ),
         },
-        {
-          name: "Analysis History",
-          path: "/history",
-          icon: (
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          ),
-        },
       ],
     },
     {
-      group: "Career Pipeline",
+      group: "CAREER KIT",
       items: [
-        {
-          name: "Applications",
-          path: "/applications",
-          icon: (
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          ),
-        },
         {
           name: "Cover Letter",
           path: "/cover-letter",
@@ -139,83 +119,130 @@ export default function Sidebar({ isOpen, setIsOpen }) {
             </svg>
           ),
         },
+        {
+          name: "Analysis History",
+          path: "/history",
+          icon: (
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          ),
+        },
       ],
     },
   ];
+
+  const q = searchQuery.trim().toLowerCase();
 
   return (
     <>
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/25 backdrop-blur-[2px] z-40 lg:hidden"
         />
       )}
 
-      {/* Login/Register Matched Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 bottom-0 z-50 w-60 bg-white/90 backdrop-blur-xl border-r border-slate-200/80 flex flex-col transition-transform duration-200 ease-out shadow-sm ${
+        className={`fixed lg:sticky top-0 left-0 bottom-0 z-50 w-64 bg-[#F7F7F8] border-r border-slate-200/80 flex flex-col transition-transform duration-200 ease-out ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        {/* Brand Header (Matches Login.jsx lines 38-44) */}
-        <div className="h-16 px-6 flex items-center justify-between border-b border-slate-100">
-          <Link to="/dashboard" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-teal-500/20 group-hover:scale-105 transition-all">
-              R
-            </div>
-            <span className="font-bold text-base tracking-tight text-slate-900">
-              Resume<span className="text-teal-600">Tracker</span>
-            </span>
-          </Link>
-          {setIsOpen && (
-            <button
-              onClick={() => setIsOpen(false)}
-              className="lg:hidden text-slate-400 hover:text-slate-700 p-1"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-
-        {/* Navigation List */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-5 custom-scrollbar">
-          {navigationGroups.map((group) => (
-            <div key={group.group} className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                {group.group}
+        {/* Top Workspace Card */}
+        <div className="p-4 pb-3">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3 flex items-center justify-between shadow-2xs">
+            <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-[#F97316] text-white flex items-center justify-center font-extrabold text-sm shadow-xs flex-shrink-0">
+                R
               </div>
-              {group.items.map((item) => {
-                const isActive = location.pathname === item.path;
-                return (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    onClick={() => setIsOpen && setIsOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2 text-xs font-semibold rounded-xl transition-all duration-200 ${
-                      isActive
-                        ? "bg-gradient-to-r from-teal-500 to-blue-600 text-white shadow-md shadow-teal-500/20"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                    }`}
-                  >
-                    <span className={isActive ? "text-white" : "text-slate-400"}>
-                      {item.icon}
-                    </span>
-                    <span className="truncate">{item.name}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
+              <div className="min-w-0">
+                <div className="font-bold text-xs text-slate-900 truncate">ResumeTracker</div>
+                <div className="text-[11px] text-slate-400 font-medium truncate">Candidate Workspace</div>
+              </div>
+            </Link>
+            {setIsOpen && (
+              <button
+                onClick={() => setIsOpen(false)}
+                className="lg:hidden text-slate-400 hover:text-slate-700 p-1"
+              >
+                ✕
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Footer info (Matches Login.jsx line 74) */}
-        <div className="p-4 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between font-mono">
-          <span>v2.4.0</span>
-          <span className="flex items-center gap-1.5 text-teal-600 font-sans font-bold">
-            <span className="w-2 h-2 rounded-full bg-teal-500"></span>
-            Online
-          </span>
+        {/* Search Input */}
+        <div className="px-4 pb-3">
+          <div className="relative">
+            <svg
+              className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search anything"
+              className="w-full bg-white border border-slate-200/80 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-orange-400 transition-colors"
+            />
+          </div>
+        </div>
+
+        {/* Navigation Groups */}
+        <div className="flex-1 overflow-y-auto px-3 py-1 space-y-4 custom-scrollbar">
+          {navigationGroups.map((section, idx) => {
+            const filteredItems = section.items.filter((item) =>
+              item.name.toLowerCase().includes(q)
+            );
+            if (filteredItems.length === 0) return null;
+
+            return (
+              <div key={idx} className="space-y-1">
+                {section.group && (
+                  <div className="px-3 pt-2 pb-1 border-t border-slate-200/70 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {section.group}
+                  </div>
+                )}
+                {filteredItems.map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      onClick={() => setIsOpen && setIsOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2 text-xs font-medium rounded-xl transition-all ${
+                        isActive
+                          ? "bg-[#E9E9EC] text-slate-900 font-semibold"
+                          : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-900"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className={isActive ? "text-slate-900" : "text-slate-400"}>
+                          {item.icon}
+                        </span>
+                        <span className="truncate">{item.name}</span>
+                      </span>
+                      {item.badge && (
+                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#F97316] text-white">
+                          {item.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Clean Footer */}
+        <div className="p-4 border-t border-slate-200/80 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>© 2026 ResumeTracker</span>
+          
         </div>
       </aside>
     </>

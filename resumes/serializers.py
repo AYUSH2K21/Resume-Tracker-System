@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import Resume, JobDescription, AnalysisHistory, JobApplication, ResumeEntry
 
+
 class ResumeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Resume
@@ -19,6 +20,7 @@ class ResumeSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
+
 class JobDescriptionSerializer(serializers.ModelSerializer):
     class Meta:
         model = JobDescription
@@ -28,12 +30,14 @@ class JobDescriptionSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
+
 class AnalysisHistorySerializer(serializers.ModelSerializer):
     resume_title = serializers.CharField(source="resume.title", read_only=True)
 
     class Meta:
         model = AnalysisHistory
         fields = "__all__"
+
 
 class JobApplicationSerializer(serializers.ModelSerializer):
     resume_title = serializers.CharField(source="resume.title", read_only=True)
@@ -50,9 +54,16 @@ class JobApplicationSerializer(serializers.ModelSerializer):
             "resume",
             "resume_title",
             "applied_date",
-            "updated_at"
+            "updated_at",
         ]
         read_only_fields = ["id", "applied_date", "updated_at"]
+
+    def validate_resume(self, value):
+        request = self.context.get("request")
+        if value and request and value.user != request.user:
+            raise serializers.ValidationError("You do not have permission to link this resume.")
+        return value
+
 
 class ResumeEntrySerializer(serializers.ModelSerializer):
     class Meta:
